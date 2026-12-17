@@ -226,7 +226,7 @@ function renderRuns() {
 		return;
 	}
 	const head = `<div class="ledger-head">
-		<div>Run</div><div>Schedule</div><div>Status</div><div>Try</div><div>Times</div><div>Duration</div><div>Target</div><div>Worker / Retry / Error</div>
+		<div>Run</div><div>Schedule</div><div>Status</div><div>Try</div><div>Created</div><div>Duration</div><div>Target</div><div>Worker / Retry / Error</div>
 	</div>`;
 	const rows = state.runs
 		.map((run) => {
@@ -243,10 +243,10 @@ function renderRuns() {
 			const timeText = `created ${time(run.created_at)} · started ${time(run.started_at)} · finished ${time(run.finished_at)}`;
 			return `<div class="run-row" role="button" tabindex="0" data-open-run="${escapeHTML(run.id)}">
 				<span><button class="secondary short-id" type="button" data-copy-run="${escapeHTML(run.id)}">${escapeHTML(shortID(run.id))}</button></span>
-				<span>${escapeHTML(scheduleText)}</span>
+				<span class="run-name">${escapeHTML(run.schedule_name || "schedule")}<small>${escapeHTML(shortID(run.schedule_id))}</small></span>
 				<span>${chip(run.status, statusClass(run.status))}</span>
 				<span class="mono">${escapeHTML(run.attempt)}</span>
-				<span class="mono">${escapeHTML(timeText)}</span>
+				<span class="run-date" title="${escapeHTML(timeText)}">${escapeHTML(time(run.created_at))}</span>
 				<span class="mono">${escapeHTML(duration(run) || "open")}</span>
 				<span>${chip(run.target_kind || "unknown")}</span>
 				<span class="${err ? "error-preview" : "muted"}">${err || retry || runOutcome(run, worker)}</span>
@@ -1309,7 +1309,20 @@ function promptToken() {
 	refreshAll();
 }
 
+function setTheme(dark) {
+	document.documentElement.dataset.theme = dark ? "dark" : "light";
+	el("themeButton").setAttribute("aria-pressed", String(dark));
+}
+
 function bind() {
+	setTheme(localStorage.getItem("wakeplane.theme") !== "light");
+	el("themeButton").addEventListener("click", () => {
+		setTheme(document.documentElement.dataset.theme !== "dark");
+		localStorage.setItem(
+			"wakeplane.theme",
+			document.documentElement.dataset.theme,
+		);
+	});
 	el("refreshButton").addEventListener("click", refreshAll);
 	el("tokenButton").addEventListener("click", promptToken);
 	el("closeDrawer").addEventListener("click", closeDrawer);

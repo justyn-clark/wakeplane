@@ -6,6 +6,8 @@ The console opens in dark mode. Use **Dark mode** in the header to switch themes
 
 The console supports guided schedule creation and editing alongside inspection and recovery. Start with a recipe, choose an explicit timezone and target, preview the next occurrences, then save. New drafts start paused unless you explicitly enable them. YAML, API, and CLI remain available.
 
+Drag the inspector's left edge to resize it. With the divider focused, use the left and right arrow keys to adjust the width, Home and End for the limits, and Enter to reset. Double-clicking the divider also resets the width. On phones the panel fills the screen.
+
 ## What it shows
 
 - Run ledger in reverse chronological order

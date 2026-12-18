@@ -1,6 +1,6 @@
 # Assistant and external automation
 
-Wakeplane keeps scheduling, policy, durable occurrence identity, and operator history separate from the service that executes the work. These capabilities are available in the stable `v1.0.0` release.
+Wakeplane keeps scheduling, policy, durable occurrence identity, and operator history separate from the service that executes the work. These capabilities are available in the stable `v1.0.2` release.
 
 ## Assistant access
 

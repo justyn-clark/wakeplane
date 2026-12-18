@@ -19,7 +19,7 @@ Use the standalone daemon when:
 
 ## 1.0 boundary
 
-The `v1.0.0` embedding example uses `internal/...` packages and does not expose an importable public Go library API. A 1.x release may change internal types, function signatures, and lifecycle wiring. Pin the exact source revision and rerun your integration tests when upgrading.
+The `v1.0.2` embedding example uses `internal/...` packages and does not expose an importable public Go library API. A 1.x release may change internal types, function signatures, and lifecycle wiring. Pin the exact source revision and rerun your integration tests when upgrading.
 
 The [Stable contract](stable-contract.md) defines the standalone boundary. In-process workflow registration is useful for source integrations, but does not expand that public compatibility promise.
 

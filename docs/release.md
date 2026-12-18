@@ -12,7 +12,7 @@ The stable release line starts with `v1.0.0`. Pre-1.0 releases carry no 1.x comp
 
 ## Version source
 
-Update `const version` in both `cmd/wakeplane/main.go` and `cmd/wakeplaned/main.go` together. Keep generated API/CLI/config references, release notes, the installer default and documentation notification banner aligned with the release that is actually published. A candidate source version must not be presented as an available binary before publication.
+Update `const version` in both `cmd/wakeplane/main.go` and `cmd/wakeplaned/main.go` together. Keep generated API/CLI/config references, release notes, the installer default and documentation release navigation aligned with the release that is actually published. A candidate source version must not be presented as an available binary before publication.
 
 Version is surfaced by `wakeplane version` and `GET /v1/status`. The embedded source example uses its own `embed-example` identifier and is outside the stable product API.
 

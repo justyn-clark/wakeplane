@@ -226,7 +226,7 @@ function renderRuns() {
 		return;
 	}
 	const head = `<div class="ledger-head">
-		<div>Run</div><div>Schedule</div><div>Status</div><div>Try</div><div>Times</div><div>Duration</div><div>Target</div><div>Worker / Retry / Error</div>
+		<div>Run</div><div>Schedule</div><div>Status</div><div>Try</div><div>Created</div><div>Duration</div><div>Target</div><div>Worker / Retry / Error</div>
 	</div>`;
 	const rows = state.runs
 		.map((run) => {
@@ -243,10 +243,10 @@ function renderRuns() {
 			const timeText = `created ${time(run.created_at)} · started ${time(run.started_at)} · finished ${time(run.finished_at)}`;
 			return `<div class="run-row" role="button" tabindex="0" data-open-run="${escapeHTML(run.id)}">
 				<span><button class="secondary short-id" type="button" data-copy-run="${escapeHTML(run.id)}">${escapeHTML(shortID(run.id))}</button></span>
-				<span>${escapeHTML(scheduleText)}</span>
+				<span class="run-name">${escapeHTML(run.schedule_name || "schedule")}<small>${escapeHTML(shortID(run.schedule_id))}</small></span>
 				<span>${chip(run.status, statusClass(run.status))}</span>
 				<span class="mono">${escapeHTML(run.attempt)}</span>
-				<span class="mono">${escapeHTML(timeText)}</span>
+				<span class="run-date" title="${escapeHTML(timeText)}">${escapeHTML(time(run.created_at))}</span>
 				<span class="mono">${escapeHTML(duration(run) || "open")}</span>
 				<span>${chip(run.target_kind || "unknown")}</span>
 				<span class="${err ? "error-preview" : "muted"}">${err || retry || runOutcome(run, worker)}</span>
@@ -1309,7 +1309,78 @@ function promptToken() {
 	refreshAll();
 }
 
+function setTheme(dark) {
+	document.documentElement.dataset.theme = dark ? "dark" : "light";
+	el("themeButton").setAttribute("aria-pressed", String(dark));
+}
+
+function drawerWidth(value, viewport) {
+	return Math.min(Math.max(480, value || 760), Math.max(480, viewport - 64));
+}
+
+function bindDrawerResize() {
+	const grip = el("drawerGrip");
+	const key = "wakeplane.drawerWidth";
+	let preferred = Number(localStorage.getItem(key)) || 760;
+	let offset = 0;
+	function render(value) {
+		const width = drawerWidth(value, window.innerWidth);
+		el("drawer").style.setProperty("--drawer-width", `${width}px`);
+		grip.setAttribute("aria-valuemin", "480");
+		grip.setAttribute(
+			"aria-valuemax",
+			String(Math.max(480, window.innerWidth - 64)),
+		);
+		grip.setAttribute("aria-valuenow", String(width));
+		grip.setAttribute("aria-valuetext", `${width} pixels`);
+	}
+	function save(value) {
+		preferred = drawerWidth(value, window.innerWidth);
+		render(preferred);
+		localStorage.setItem(key, String(preferred));
+	}
+	grip.onpointerdown = (event) => {
+		if (event.button !== 0 || !event.isPrimary) return;
+		offset = event.clientX - el("drawerPanel").getBoundingClientRect().left;
+		grip.setPointerCapture(event.pointerId);
+	};
+	grip.onpointermove = (event) => {
+		if (grip.hasPointerCapture(event.pointerId))
+			render(window.innerWidth - event.clientX + offset);
+	};
+	grip.onpointerup = (event) => {
+		if (grip.hasPointerCapture(event.pointerId))
+			save(el("drawerPanel").offsetWidth);
+	};
+	grip.onpointercancel = () => render(preferred);
+	grip.ondblclick = () => save(760);
+	grip.onkeydown = (event) => {
+		const width = el("drawerPanel").offsetWidth;
+		const widths = {
+			ArrowLeft: width + 32,
+			ArrowRight: width - 32,
+			Home: 480,
+			End: window.innerWidth,
+			Enter: 760,
+		};
+		if (!Object.hasOwn(widths, event.key)) return;
+		event.preventDefault();
+		save(widths[event.key]);
+	};
+	window.addEventListener("resize", () => render(preferred));
+	render(preferred);
+}
+
 function bind() {
+	bindDrawerResize();
+	setTheme(localStorage.getItem("wakeplane.theme") !== "light");
+	el("themeButton").addEventListener("click", () => {
+		setTheme(document.documentElement.dataset.theme !== "dark");
+		localStorage.setItem(
+			"wakeplane.theme",
+			document.documentElement.dataset.theme,
+		);
+	});
 	el("refreshButton").addEventListener("click", refreshAll);
 	el("tokenButton").addEventListener("click", promptToken);
 	el("closeDrawer").addEventListener("click", closeDrawer);

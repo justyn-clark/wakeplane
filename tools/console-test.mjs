@@ -406,3 +406,35 @@ test("runner status recovery is available only for unconfirmed terminal local ru
 		false,
 	);
 });
+
+test("theme switch updates color scheme and accessible state", () => {
+	const root = { dataset: {} };
+	const button = {
+		setAttribute(key, value) {
+			this[key] = value;
+		},
+	};
+	const context = vm.createContext({
+		Intl,
+		localStorage: { getItem: () => "" },
+		document: { documentElement: root, getElementById: () => button },
+	});
+	vm.runInContext(source.replace(/\nbind\(\);[\s\S]*$/, ""), context);
+	for (const dark of [true, false]) {
+		context.setTheme(dark);
+		assert.equal(root.dataset.theme, dark ? "dark" : "light");
+		assert.equal(button["aria-pressed"], String(dark));
+	}
+});
+
+test("drawer defaults and drag bounds retain space for the ledger", () => {
+	const context = vm.createContext({
+		Intl,
+		localStorage: { getItem: () => "" },
+	});
+	vm.runInContext(source.replace(/\nbind\(\);[\s\S]*$/, ""), context);
+	assert.equal(context.drawerWidth(0, 1440), 760);
+	assert.equal(context.drawerWidth(100, 1440), 480);
+	assert.equal(context.drawerWidth(1200, 900), 836);
+	assert.equal(context.drawerWidth(880, 1440), 880);
+});

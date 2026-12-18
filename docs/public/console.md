@@ -2,13 +2,15 @@
 
 Wakeplane serves a compact single-operator console from the daemon at `/console/`.
 
+The console opens in dark mode. Use **Dark mode** in the header to switch themes. The browser remembers the choice for that daemon's origin.
+
 The console supports guided schedule creation and editing alongside inspection and recovery. Start with a recipe, choose an explicit timezone and target, preview the next occurrences, then save. New drafts start paused unless you explicitly enable them. YAML, API, and CLI remain available.
 
 ## What it shows
 
 - Run ledger in reverse chronological order
 - Filters for run status, schedule, and target kind
-- Schedule name, run status, attempt, target kind, worker, timestamps, duration, retry timing, and error preview
+- Schedule name, run status, attempt, target kind, worker, creation time, duration, retry timing, and error preview. Select a run to see the full timeline.
 - Run inspector with full metadata, timeline, attempt history, receipts, dead-letter details, result preview, and raw JSON
 - Schedule inspector with enabled/paused state, timing, target summary, policies, retry strategy, recent runs, and raw JSON
 - Daemon status with health, readiness, store backend, scheduler state, workers, run counts, retention, auth, and request audit posture

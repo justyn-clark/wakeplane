@@ -4,7 +4,7 @@
 
 Wakeplane schedules work, records each occurrence durably, and tracks what happened. Run it locally or as a private service with SQLite or Postgres.
 
-[Documentation](https://wakeplane.dev) · [Download v1.0.1](https://github.com/justyn-clark/wakeplane/releases/tag/v1.0.1) · [Release notes](docs/public/releases/v1.0.1.md)
+[Documentation](https://wakeplane.dev) | [Download v1.0.2](https://github.com/justyn-clark/wakeplane/releases/tag/v1.0.2) | [Release notes](docs/public/releases/v1.0.2.md)
 
 ## What it does
 
@@ -22,7 +22,7 @@ curl -fsSL https://wakeplane.dev/install.sh | sh
 WAKEPLANE_HTTP_ADDR=127.0.0.1:8080 wakeplane serve
 ```
 
-Open `http://127.0.0.1:8080/console/`. Follow the [quickstart](docs/public/quickstart.md) to create your first schedule. For archives, checksums, Windows source builds, and `go install`, see [installation](docs/public/install.md).
+Open `http://127.0.0.1:8080/console/` to inspect runs in the [operator console](docs/public/console.md). Follow the [quickstart](docs/public/quickstart.md) to create your first schedule. For archives, checksums, Windows source builds, and `go install`, see [installation](docs/public/install.md).
 
 Wakeplane 1.0 supports a single operator on a trusted network. Bearer authentication is available; RBAC and multi-tenancy are not. See the [security guidance](SECURITY.md) before hosting and the [stable contract](docs/public/stable-contract.md) for compatibility and limits.
 

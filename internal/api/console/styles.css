@@ -396,7 +396,7 @@ pre {
 }
 
 .drawer-panel {
-	width: min(760px, 100%);
+	width: var(--drawer-width, min(760px, 100%));
 	height: 100%;
 	margin-left: auto;
 	background: var(--panel);
@@ -896,5 +896,66 @@ button.template-card {
 	}
 	.record-line {
 		overflow-wrap: anywhere;
+	}
+}
+
+.drawer-body > .action-row + .chip-row {
+	margin-block: 16px;
+}
+.drawer-body > .schedule-card + .schedule-card {
+	margin-top: 12px;
+}
+#drawerGrip {
+	position: absolute;
+	inset-block: 0;
+	right: calc(var(--drawer-width, min(760px, 100%)) - 9px);
+	width: 18px;
+	z-index: 2;
+	cursor: ew-resize;
+	touch-action: none;
+	display: grid;
+	place-items: center;
+	user-select: none;
+}
+#drawerGrip::after {
+	content: "";
+	height: 44px;
+	width: 4px;
+	border-radius: 4px;
+	background: var(--muted);
+}
+#drawerGrip:is(:hover, :focus-visible, :active)::after {
+	background: var(--accent);
+}
+@media (max-width: 640px) {
+	#drawerGrip {
+		display: none;
+	}
+	.drawer-panel {
+		width: 100%;
+	}
+}
+@media (forced-colors: none) {
+	select:not([multiple]) {
+		appearance: none;
+		padding-right: 38px;
+		background-image:
+			linear-gradient(
+				45deg,
+				transparent 49%,
+				currentColor 50% 67%,
+				transparent 68%
+			),
+			linear-gradient(
+				-45deg,
+				transparent 49%,
+				currentColor 50% 67%,
+				transparent 68%
+			);
+		background-size: 6px 7px;
+		background-position:
+			right 19px center,
+			right 13px center;
+		background-repeat: no-repeat;
 	}
 }

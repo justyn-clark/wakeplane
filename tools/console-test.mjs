@@ -426,3 +426,15 @@ test("theme switch updates color scheme and accessible state", () => {
 		assert.equal(button["aria-pressed"], String(dark));
 	}
 });
+
+test("drawer defaults and drag bounds retain space for the ledger", () => {
+	const context = vm.createContext({
+		Intl,
+		localStorage: { getItem: () => "" },
+	});
+	vm.runInContext(source.replace(/\nbind\(\);[\s\S]*$/, ""), context);
+	assert.equal(context.drawerWidth(0, 1440), 760);
+	assert.equal(context.drawerWidth(100, 1440), 480);
+	assert.equal(context.drawerWidth(1200, 900), 836);
+	assert.equal(context.drawerWidth(880, 1440), 880);
+});
